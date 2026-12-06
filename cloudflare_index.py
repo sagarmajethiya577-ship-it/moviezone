@@ -7,7 +7,7 @@ from collections import defaultdict
 
 POSTS_DIR = "Posts"
 PLUS_DIR = "18+" # Aapka alag se banaya hua 18+ folder
-POSTS_PER_PAGE = 220
+POSTS_PER_PAGE = 300
 
 all_files = []
 collections = defaultdict(list)
@@ -135,7 +135,6 @@ sidebar_html, buttons_html = generate_ui()
 master_template = fr"""<!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="https://bleatbehind.com/77/19/55/7719558a2ddf75875325865ff105e8f4.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XRNB9X1DJ2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-XRNB9X1DJ2');</script>
 <meta charset="UTF-8">
