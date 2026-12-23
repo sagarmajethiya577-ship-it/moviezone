@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XRNB9X1DJ2"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XRNB9X1DJ2');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movies Zone</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+    .pagination { display: flex; justify-content: center; align-items: center; gap: 5px; margin: 30px 10px; flex-wrap: wrap; }
+    .page-btn, .page-num { padding: 8px 12px; border: 1px solid #00ff88; color: #00ff88; text-decoration: none; border-radius: 4px; font-size: 14px; min-width: 35px; text-align: center; }
+    .page-num.active { background: #00ff88; color: #000; font-weight: bold; border-color: #00ff88; }
+    .dots { color: #00ff88; padding: 0 5px; }
+    .page-btn:hover, .page-num:hover:not(.active) { background: rgba(0, 255, 136, 0.1); }
+    @media (max-width: 600px) { .page-btn { font-size: 12px; padding: 6px 10px; } }
+</style>
+</head>
+<body>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="sidebar" id="sidebar">
+    <button class="close-btn" id="closeSidebar">&times;</button>
+    <div class="sidebar-content">
+        
+<div class="accordion-header"><span>Category / Genre</span><span class="icon">+</span></div>
+<div class="accordion-body">
+<a href="/action.html">Action</a>
+<a href="/comedy.html">Comedy</a>
+<a href="/horror.html">Horror</a>
+<a href="/sci-fi.html">Sci-Fi</a>
+<a href="/romance.html">Romance</a>
+<a href="/thriller.html">Thriller</a>
+<a href="/drama.html">Drama</a>
+<a href="/fantasy.html">Fantasy</a>
+<a href="/animation.html">Animation</a>
+<a href="/crime.html">Crime</a>
+<a href="/adventure.html">Adventure</a>
+<a href="/mystery.html">Mystery</a>
+</div>
+<div class="accordion-header"><span>Language</span><span class="icon">+</span></div>
+<div class="accordion-body">
+<a href="/english.html">English</a>
+<a href="/gujarati.html">Gujarati</a>
+<a href="/marathi.html">Marathi</a>
+<a href="/punjabi.html">Punjabi</a>
+<a href="/bengali.html">Bengali</a>
+<a href="/tamil.html">Tamil</a>
+<a href="/telugu.html">Telugu</a>
+<a href="/malayalam.html">Malayalam</a>
+<a href="/kannada.html">Kannada</a>
+<a href="/bhojpuri.html">Bhojpuri</a>
+<a href="/french.html">French</a>
+<a href="/spanish.html">Spanish</a>
+</div>
+<div class="accordion-header"><span>Year</span><span class="icon">+</span></div>
+<div class="accordion-body">
+<a href="/2026.html">2026</a>
+<a href="/2025.html">2025</a>
+<a href="/2024.html">2024</a>
+<a href="/2023.html">2023</a>
+<a href="/2022.html">2022</a>
+<a href="/2021.html">2021</a>
+<a href="/2020.html">2020</a>
+<a href="/2019.html">2019</a>
+<a href="/2018.html">2018</a>
+<a href="/2017.html">2017</a>
+<a href="/2016.html">2016</a>
+<a href="/2015.html">2015</a>
+<a href="/2014.html">2014</a>
+<a href="/2013.html">2013</a>
+<a href="/2012.html">2012</a>
+<a href="/2011.html">2011</a>
+<a href="/2010.html">2010</a>
+<a href="/2009.html">2009</a>
+<a href="/2008.html">2008</a>
+<a href="/2007.html">2007</a>
+<a href="/2006.html">2006</a>
+<a href="/2005.html">2005</a>
+<a href="/2004.html">2004</a>
+<a href="/2003.html">2003</a>
+<a href="/2002.html">2002</a>
+<a href="/2001.html">2001</a>
+<a href="/2000.html">2000</a>
+</div>
+    </div>
+</div>
+
+<div class="top-bar">
+    <button class="menu-btn" id="openSidebar">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+    </button>
+</div>
+
+<header class="site-header">
+    <div class="header-content">
+        <a href="/" class="site-title">Movies Zone</a>
+        <div class="search-wrapper">
+            <input type="text" id="searchInput" placeholder="Search Movies or WEB-Series here">
+            <button id="searchBtn">SEARCH</button>
+        </div>
+        <div class="category-container">
+            
+        <a href="https://t.me/moviesrequest044" target="_blank" class="tg-btn">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.19-.08-.05-.19-.02-.27 0-.12.03-1.96 1.25-5.54 3.67-.52.36-.99.53-1.41.52-.46-.01-1.35-.26-2.01-.48-.81-.27-1.46-.42-1.4-.88.03-.24.36-.48.98-.74 3.84-1.67 6.4-2.77 7.68-3.3 3.63-1.5 4.38-1.76 4.87-1.77.11 0 .35.03.48.14.11.09.14.22.15.31.02.13.01.24 0 .34z"/></svg>
+            Join Telegram
+        </a>
+        <a href="/18-content.html" class="cat-btn">18+ Content</a>
+        <a href="/bollywood.html" class="cat-btn">Bollywood</a>
+        <a href="/hollywood.html" class="cat-btn">Hollywood</a>
+        <a href="/south-hindi-dubbed.html" class="cat-btn">South Hindi Dubbed</a>
+        <a href="/web-series.html" class="cat-btn">Web Series</a>
+        <a href="/gujarati.html" class="cat-btn">Gujarati</a>
+        <a href="/marathi.html" class="cat-btn">Marathi</a>
+        <a href="/bengali.html" class="cat-btn">Bengali</a>
+        <a href="/punjabi.html" class="cat-btn">Punjabi</a>
+        </div>
+    </div>
+</header>
+
+<main class="post-container" style="display:block;">
+    
+    <div class="home-container" id="searchResults" style="display:none; padding:0; margin:0; width:100%;"></div>
+    <div id="originalContent" style="width:100%;">
+        <img loading="lazy" src="https://i.ibb.co/0pNnn6fT/vega-image-1797951250111.jpg" style="max-width:100%; height:auto; display:block; margin:0 auto;"/>
+<h1 style="text-align: left; font-family: sans-serif; padding: 15px 10px 5px 10px; margin: 0;">
+The Daily Life of the Immortal King (Season 1 – 5) Multi Audio {Hindi-English-Japanese} Anime Series 480p 720p &amp; 1080p WEB-DL
+</h1>
+<div class="entry-content" style="font-family: sans-serif; line-height: 1.6; padding: 10px; font-size: 17px;">
+<main class="page-body">
+<p>
+✅ Download <strong>The Daily Life of the Immortal King (2020 – 2025)</strong> Complete Web Series
+and available in
+<span style="color: #FFA500;"><strong>720p</strong></span> &amp; <span style="color: #FFA500;"><strong>1080p</strong></span>.
+This is based on
+<span style="color: #FFA500;"><strong>Action, Drama</strong></span>
+and available in
+<span style="color: #ff0000;"><strong>Hindi + English + Chinese [Multi AUDIO SERIES].</strong></span>
+</p>
+<p style="text-align: center;">
+<strong>🎬 Your Ultimate Destination for Fast, Secure Movie Downloads! 🎬</strong><br/>
+
+At <a href="/"><strong><span style="color: #ffff00;">Movies Zone 🍿</span></strong></a>,
+Dive into the world of High-Speed
+<strong><span style="color: #ffff00;">Hollywood</span></strong>
+and
+<span style="color: #ffff00;"><strong>Bollywood</strong></span>
+movie downloads with hassle-free, direct
+<span style="color: #00ccff;"><strong>Google Drive (G-Drive)</strong></span>
+links.
+
+Enjoy blazing-fast downloads,
+Rock Solid security, and zero waiting time!
+</p>
+<h3 style="text-align: center;">
+Download The Daily Life of the Immortal King (2020 – 2025) Complete Web Series
+720p 1080p ~ Movies Zone 🍿
+</h3>
+<h3>
+<strong>
+<span style="color:yellow;">Movie/Series Info:</span>
+</strong>
+</h3>
+<p>
+<strong>
+<a href="https://www.imdb.com/title/tt11755260/">
+<span style="color:#00ff1c;">IMDb Rating:- 7.1/10</span>
+</a>
+</strong><br/>
+<strong>Name: </strong>The Daily Life of the Immortal King<br/>
+<strong>Language: </strong>Hindi + English + Chinese [Multi AUDIO SERIES]<br/>
+<strong>Released Year: </strong>2020 – 2025<br/>
+<strong>Quality: </strong>
+720p || 1080p –
+<span style="color: #ff0000;">
+<strong>WEB-DL</strong>
+</span><br/>
+<strong>Size: </strong>
+150MB/E || 300MB/E || 110MB/E || 310MB/E || 270MB/E || 250MB/E || 200MB/E || 450MB/E<br/>
+<strong>Format: </strong>MKV
+</p>
+<h4 style="text-align: center;">
+: synopsis/PLOT :
+</h4>
+<p>Wang Ling is a near-invincible existence with powers far beyond his control. But now that he’s sixteen, he faces his greatest battle yet – Senior High School.</p>
+<h4 style="text-align: center;">
+<span style="font-family: 'comic sans ms', sans-serif; color: #ff9900;">
+<strong>: SCREENSHOTS :</strong>
+</span>
+</h4>
+<p style="text-align: center;"><img loading="lazy" src="https://i.ibb.co/ymWyxmdd/vega-image-1797951252257.jpg"/></p><p style="text-align: center;"><img loading="lazy" src="https://i.ibb.co/q3WDPyBB/vega-image-1797951254134.jpg"/></p><p style="text-align: center;"><img loading="lazy" src="https://i.ibb.co/qM2HW871/vega-image-1797951256079.png"/></p><p style="text-align: center;"><img loading="lazy" src="https://i.ibb.co/wNh6553f/vega-image-1797951258716.png"/></p><p style="text-align: center;"><img loading="lazy" src="https://i.ibb.co/7J3S7zNb/vega-image-1797951261064.png"/></p>
+<hr/>
+<h5 style="text-align: center;">Season 5 <span style="color:orange;">{Hindi-English-Chinese}</span> 720p WEB-DL x264 [150MB/E]</h5>
+<div style="text-align: center;">
+<details style="margin: 10px auto; text-align: center; border: none;">
+<summary class="btn btn-sm btn-outline" style="list-style: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; cursor: pointer; padding: 10px 20px; border-radius: 5px; outline: none;">
+<span style="font-family: georgia; font-size: large; font-weight: bold;">
+      ⚡ V-Cloud [Episodes]
+    </span>
+</summary>
+<div style="margin-top: 15px; padding: 10px; text-align: center;">
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 1:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/kb8eamnynema1ho" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 2:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/a8vi1ru0vavku0s" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 3:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/n7n33nc1-6nmcm7" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 4:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/zndynxj3u33k-ox" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 5:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/ygd-mwlpy1ylkqn" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 6:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/ib1fllngaobddli" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 7:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/bilm39f3i5lvim3" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 8:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/kabks_sx_rqopkc" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 9:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/e1vvvv-gtkndbew" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 10:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/jlrmncoob1jrndr" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 11:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/t1jgcaamwykwwp0" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 12:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/1if_7ff0dm2ff5j" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+</div>
+</details>
+<a href="https://vcloud.my/24syjxecvbzyvoy" rel="nofollow noopener noreferrer" style="margin: 0 5px;" target="_blank">
+<button class="btn btn-sm btn-outline" style="background: linear-gradient(135deg,#2ea1cf,#ff19d0); color: white; margin-bottom: 5px;">
+<span style="font-family: georgia; font-size: large;">⚡ Batch/Zip</span>
+</button>
+</a>
+</div>
+<hr/>
+<h5 style="text-align: center;">Season 5 <span style="color:orange;">{Hindi-English-Chinese}</span> 1080p WEB-DL 10Bit x265 [300MB/E]</h5>
+<div style="text-align: center;">
+<details style="margin: 10px auto; text-align: center; border: none;">
+<summary class="btn btn-sm btn-outline" style="list-style: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; cursor: pointer; padding: 10px 20px; border-radius: 5px; outline: none;">
+<span style="font-family: georgia; font-size: large; font-weight: bold;">
+      ⚡ V-Cloud [Episodes]
+    </span>
+</summary>
+<div style="margin-top: 15px; padding: 10px; text-align: center;">
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 1:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/11jf_0psfyfm1lm" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 2:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/nlwnglfhclgefps" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 3:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/k2xaxurwevrrh88" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 4:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/de4z_fm1umaww4m" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 5:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/aaa8gaewiwzapim" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 6:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/izc6bay6bvboric" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 7:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/ni2tby6yttlyznl" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 8:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/t0beet0_01yt15e" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 9:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/777bfafp4ss5ai5" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 10:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/kz-5bmiiihx1dd5" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 11:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/fwyyxuuxmd_sjrm" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 12:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/bdb_af_lk_fll5s" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+</div>
+</details>
+<a href="https://vcloud.my/f9rqvp9qsfjaspf" rel="nofollow noopener noreferrer" style="margin: 0 5px;" target="_blank">
+<button class="btn btn-sm btn-outline" style="background: linear-gradient(135deg,#2ea1cf,#ff19d0); color: white; margin-bottom: 5px;">
+<span style="font-family: georgia; font-size: large;">⚡ Batch/Zip</span>
+</button>
+</a>
+</div>
+<hr/>
+<h5 style="text-align: center;">Season 4 <span style="color:orange;">{Hindi-English-Chinese}</span> 720p WEB-DL x264 [110MB/E]</h5>
+<div style="text-align: center;">
+<details style="margin: 10px auto; text-align: center; border: none;">
+<summary class="btn btn-sm btn-outline" style="list-style: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; cursor: pointer; padding: 10px 20px; border-radius: 5px; outline: none;">
+<span style="font-family: georgia; font-size: large; font-weight: bold;">
+      ⚡ V-Cloud [Episodes]
+    </span>
+</summary>
+<div style="margin-top: 15px; padding: 10px; text-align: center;">
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 1:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/rppzw3kk5zrjm_x" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 2:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/44r9ziej8wzdz94" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 3:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/1yvvqhhvppmuq5y" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 4:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/661__3gkii3ug5p" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 5:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/hrfyvbbtoyfxbdx" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 6:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/ny9fyfp1ffl9fbn" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 7:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/bkgmsg0bheks1hz" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 8:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/oeveloed2n9oeen" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 9:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/yv6naiyhtoaoh1t" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 10:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/lhvjekzjhth8hrh" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 11:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/a5scueqorgcsjgc" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 12:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/yckiuhfxi8kcuab" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+</div>
+</details>
+<a href="https://vcloud.my/o0_foclkvg0k2v_" rel="nofollow noopener noreferrer" style="margin: 0 5px;" target="_blank">
+<button class="btn btn-sm btn-outline" style="background: linear-gradient(135deg,#2ea1cf,#ff19d0); color: white; margin-bottom: 5px;">
+<span style="font-family: georgia; font-size: large;">⚡ Batch/Zip</span>
+</button>
+</a>
+</div>
+<hr/>
+<h5 style="text-align: center;">Season 4 <span style="color:orange;">{Hindi-English-Chinese}</span> 1080p WEB-DL x264 [310MB/E]</h5>
+<div style="text-align: center;">
+<details style="margin: 10px auto; text-align: center; border: none;">
+<summary class="btn btn-sm btn-outline" style="list-style: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; cursor: pointer; padding: 10px 20px; border-radius: 5px; outline: none;">
+<span style="font-family: georgia; font-size: large; font-weight: bold;">
+      ⚡ V-Cloud [Episodes]
+    </span>
+</summary>
+<div style="margin-top: 15px; padding: 10px; text-align: center;">
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 1:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/k0e1bklrhr1ot1t" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 2:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/99yifdidx8fyjqj" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 3:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/i_olh_zebxj7jeu" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 4:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/w1j6t1z6gg883ga" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 5:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/lihl82u-d9jubmh" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 6:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/os1ysstii9slj1o" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 7:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/jccngmvnggfjqvt" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 8:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/ldc11v2essmobcm" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 9:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/-kkqk7hs7k-k72-" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 10:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/1acl1kfafajjkff" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 11:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/h--l5tv5wt5vata" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 12:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/vm1phdim1wi8xxz" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+</div>
+</details>
+<a href="https://vcloud.my/b_vld1n1pobnobb" rel="nofollow noopener noreferrer" style="margin: 0 5px;" target="_blank">
+<button class="btn btn-sm btn-outline" style="background: linear-gradient(135deg,#2ea1cf,#ff19d0); color: white; margin-bottom: 5px;">
+<span style="font-family: georgia; font-size: large;">⚡ Batch/Zip</span>
+</button>
+</a>
+</div>
+<hr/>
+<h5 style="text-align: center;">Season 3 <span style="color:orange;">{Hindi-English-Chinese}</span> 720p WEB-DL x264 [150MB/E]</h5>
+<div style="text-align: center;">
+<details style="margin: 10px auto; text-align: center; border: none;">
+<summary class="btn btn-sm btn-outline" style="list-style: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; cursor: pointer; padding: 10px 20px; border-radius: 5px; outline: none;">
+<span style="font-family: georgia; font-size: large; font-weight: bold;">
+      ⚡ V-Cloud [Episodes]
+    </span>
+</summary>
+<div style="margin-top: 15px; padding: 10px; text-align: center;">
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 1:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/g1300lb0y8pa1bm" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 2:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/iljjf1ejvnlx2jg" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 3:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/vl55uz5dz651duj" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 4:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/dqqkvypllslyggk" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 5:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/1241pk53zwk1wth" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 6:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/u6l6ooafufruuve" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 7:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/mqo4omlho1-oxir" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 8:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/kkzds76pola1dak" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 9:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/ac7s4fvn7fs7uxn" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 10:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/ufc1ukvpkbuuhwa" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 11:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/tbkibbjq5fseecb" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 12:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/8u-im1vgiti--v1" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+</div>
+</details>
+<a href="https://vcloud.my/v9grremcr9vnumn" rel="nofollow noopener noreferrer" style="margin: 0 5px;" target="_blank">
+<button class="btn btn-sm btn-outline" style="background: linear-gradient(135deg,#2ea1cf,#ff19d0); color: white; margin-bottom: 5px;">
+<span style="font-family: georgia; font-size: large;">⚡ Batch/Zip</span>
+</button>
+</a>
+</div>
+<hr/>
+<h5 style="text-align: center;">Season 3 <span style="color:orange;">{Hindi-English-Chinese}</span> 1080p WEB-DL HEVC x265 [270MB/E]</h5>
+<div style="text-align: center;">
+<details style="margin: 10px auto; text-align: center; border: none;">
+<summary class="btn btn-sm btn-outline" style="list-style: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; cursor: pointer; padding: 10px 20px; border-radius: 5px; outline: none;">
+<span style="font-family: georgia; font-size: large; font-weight: bold;">
+      ⚡ V-Cloud [Episodes]
+    </span>
+</summary>
+<div style="margin-top: 15px; padding: 10px; text-align: center;">
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 1:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/dpapdh0q0q1fx2y" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 2:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/5orrvdvbql4_dqs" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 3:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/dd5llimi0lmrb1e" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 4:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/fobmlf7oasl_tbf" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 5:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/ml1l6jjeqq1mqqz" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 6:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/p7301p0czztmgac" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 7:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/tspwr2tr0txodd2" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 8:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/jp0ciucwblj-wzj" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 9:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/pihlezl30z1tt-e" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 10:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/fh28auhhc20yyrj" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 11:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/xe1ufmvvmko1xep" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 12:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/03fyra3qsbrrsbo" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+</div>
+</details>
+<a href="https://vcloud.my/qqsd2p3_5x3sppf" rel="nofollow noopener noreferrer" style="margin: 0 5px;" target="_blank">
+<button class="btn btn-sm btn-outline" style="background: linear-gradient(135deg,#2ea1cf,#ff19d0); color: white; margin-bottom: 5px;">
+<span style="font-family: georgia; font-size: large;">⚡ Batch/Zip</span>
+</button>
+</a>
+</div>
+<hr/>
+<h5 style="text-align: center;">Season 2 <span style="color:orange;">{Hindi-English-Chinese}</span> 720p WEB-DL [150MB/E]</h5>
+<div style="text-align: center;">
+<details style="margin: 10px auto; text-align: center; border: none;">
+<summary class="btn btn-sm btn-outline" style="list-style: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; cursor: pointer; padding: 10px 20px; border-radius: 5px; outline: none;">
+<span style="font-family: georgia; font-size: large; font-weight: bold;">
+      ⚡ V-Cloud [Episodes]
+    </span>
+</summary>
+<div style="margin-top: 15px; padding: 10px; text-align: center;">
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 1:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/11fs1s1usycyuls" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 2:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/l1-5ozczlz__65c" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 3:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/advktldlaararyd" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 4:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/fkhcupcgphqupy1" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 5:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/h0p0fimheifggi4" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 6:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/dmbp8m1hf8oppap" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 7:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/e0twjxj16cmeeli" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 8:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/jfsshg7sijmyc7i" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 9:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/1a008qoq8t1arom" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 10:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/fyfqueywmb1_eam" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 11:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/32w28qthzhd3ztz" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 12:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/bu5imw5k09fsh0m" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+</div>
+</details>
+<a href="https://vcloud.my/hpu1ijagxzzwphn" rel="nofollow noopener noreferrer" style="margin: 0 5px;" target="_blank">
+<button class="btn btn-sm btn-outline" style="background: linear-gradient(135deg,#2ea1cf,#ff19d0); color: white; margin-bottom: 5px;">
+<span style="font-family: georgia; font-size: large;">⚡ Batch/Zip</span>
+</button>
+</a>
+</div>
+<hr/>
+<h5 style="text-align: center;">Season 2 <span style="color:orange;">{Hindi-English-Chinese}</span> 1080p WEB-DL [250MB/E]</h5>
+<div style="text-align: center;">
+<details style="margin: 10px auto; text-align: center; border: none;">
+<summary class="btn btn-sm btn-outline" style="list-style: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; cursor: pointer; padding: 10px 20px; border-radius: 5px; outline: none;">
+<span style="font-family: georgia; font-size: large; font-weight: bold;">
+      ⚡ V-Cloud [Episodes]
+    </span>
+</summary>
+<div style="margin-top: 15px; padding: 10px; text-align: center;">
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 1:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/r1xtxyahaelgaew" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 2:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/awqw1d6fljxkdx5" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 3:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/o-e0kaxe0ma9kcb" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 4:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/xpodme-kxxhmt-q" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 5:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/kpu1wavutxozs1e" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 6:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/do1myeymu-edty_" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 7:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/w3nken2r1kxos3k" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 8:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/-x0xbxpkclekubx" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 9:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/ng7pgjerjg07i01" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 10:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/wtdwoi-ntr1wufw" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 11:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/mbljsjrtssj9f3c" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+<hr/>
+<div style="margin-bottom: 15px;">
+<p style="color: purple; font-weight: bold; margin-bottom: 5px; font-family: georgia;">-:Episodes: 12:-</p>
+<a class="btn btn-sm btn-outline" href="https://vcloud.my/jm1qkijsgmjfumj" rel="nofollow noopener noreferrer" style="text-decoration: none; display: inline-block; background: linear-gradient(135deg, rgb(237, 11, 11), rgb(242, 209, 82)); color: black; padding: 5px 15px; border-radius: 3px;" target="_blank">
+<span style="font-family: georgia; font-size: large;">
+          ⚡ V-Cloud [Resumable]
+        </span>
+</a>
+</div>
+</div>
+</details>
+<a href="https://vcloud.my/gsxxb7xl2edq-2s" rel="nofollow noopener noreferrer" style="margin: 0 5px;" target="_blank">
+<button class="btn btn-sm btn-outline" style="background: linear-gradient(135deg,#2ea1cf,#ff19d0); color: white; margin-bottom: 5px;">
+<span style="font-family: georgia; font-size: large;">⚡ Batch/Zip</span>
+</button>
+</a>
+</div>
+<hr/>
+<h5 style="text-align: center;">Season 1 <span style="color:orange;">{Hindi-English-Chinese}</span> 720p WEB-DL x264 [2.8GB]</h5>
+<div style="text-align: center;">
+<a href="https://vcloud.my/1r77207ihhhwphb" rel="nofollow noopener noreferrer" style="margin: 0 5px;" target="_blank">
+<button class="btn btn-sm btn-outline" style="background: linear-gradient(135deg,#2ea1cf,#ff19d0); color: white; margin-bottom: 5px;">
+<span style="font-family: georgia; font-size: large;">⚡ Batch/Zip</span>
+</button>
+</a>
+</div>
+<hr/>
+<h5 style="text-align: center;">Season 1 <span style="color:orange;">{Hindi-English-Chinese}</span> 1080p WEB-DL x264 [5.8GB]</h5>
+<div style="text-align: center;">
+<a href="https://vcloud.my/olbusbkb-tu_0sj" rel="nofollow noopener noreferrer" style="margin: 0 5px;" target="_blank">
+<button class="btn btn-sm btn-outline" style="background: linear-gradient(135deg,#2ea1cf,#ff19d0); color: white; margin-bottom: 5px;">
+<span style="font-family: georgia; font-size: large;">⚡ Batch/Zip</span>
+</button>
+</a>
+</div>
+<hr/>
+</main>
+</div>
+<h2 style="text-align: center; margin-top: 10px;">
+<div class="separator" style="clear: both;">
+<a href="https://t.me/moviesrequest044" rel="noopener noreferrer" style="background-image: linear-gradient(45deg, rgb(156, 39, 176), rgb(233, 30, 99)); border-radius: 10px; border: 2px solid black; color: white; display: inline-block; font-size: 18px; padding: 10px 20px; text-decoration: none;" target="_blank">
+<span style="font-family: georgia;">
+💫 Join Telegram 💫
+</span>
+</a>
+</div>
+</h2>
+<h2 style="text-align: center;">
+<span style="font-size: large;">
+Thank you for visit.❤️
+</span>
+</h2>
+    </div>
+</main>
+
+<footer class="site-footer">© 2026 Movies Zone | All Rights Reserved</footer>
+
+<script>
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('sidebarOverlay');
+const openBtn = document.getElementById('openSidebar');
+const closeBtn = document.getElementById('closeSidebar');
+function openMenu() { sidebar.classList.add('active'); overlay.classList.add('active'); }
+function closeMenu() { sidebar.classList.remove('active'); overlay.classList.remove('active'); }
+openBtn.addEventListener('click', openMenu);
+closeBtn.addEventListener('click', closeMenu);
+overlay.addEventListener('click', closeMenu);
+
+const accHeaders = document.querySelectorAll('.accordion-header');
+accHeaders.forEach(header => {
+    header.addEventListener('click', function() {
+        this.classList.toggle('active');
+        const body = this.nextElementSibling;
+        if (body.style.maxHeight) { body.style.maxHeight = null; } 
+        else { body.style.maxHeight = body.scrollHeight + "px"; }
+    });
+});
+
+let movieData = [];
+async function loadSearchData() { 
+    try { const res = await fetch('/search_data.json'); movieData = await res.json(); } 
+    catch(e) { console.error("Error loading search data", e); }
+}
+loadSearchData();
+const input = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+const searchResults = document.getElementById("searchResults");
+const originalContent = document.getElementById("originalContent");
+const paginationWrapper = document.getElementById("paginationWrapper");
+
+function performSearch() {
+    if(!originalContent) return;
+    const val = input.value.toLowerCase().trim();
+    if (val.length < 2) { 
+        searchResults.style.display = "none";
+        originalContent.style.display = "block";
+        if (paginationWrapper) paginationWrapper.style.display = "flex";
+        return; 
+    }
+    const searchWords = val.split(/\\s+/); 
+    const res = movieData.filter(m => {
+        const titleLower = m.t.toLowerCase();
+        return searchWords.every(word => titleLower.includes(word));
+    });
+    
+    originalContent.style.display="none";
+    if (paginationWrapper) paginationWrapper.style.display = "none";
+    searchResults.style.display = "grid";
+    
+    if (res.length > 0) { 
+        searchResults.innerHTML = res.map(m => `<a class="post-card" href="${m.u}"><img src="${m.i}"><h2>${m.t}</h2></a>`).join(""); 
+    } else { 
+        searchResults.innerHTML = "<p style='color:white; text-align:center; width:100%; grid-column: 1 / -1; margin: 50px 0;'>No movies found!</p>"; 
+    }
+}
+if(input) input.addEventListener("input", performSearch);
+if(searchBtn) searchBtn.addEventListener("click", performSearch);
+</script>
+</html>
